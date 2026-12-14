@@ -1,0 +1,1830 @@
+DRONE LINK V2
+Profesyonel İHA Uçuş Planlama, Güvenlik, Saha Analizi, Çekim Planlama ve Portföy
+Mobil Uygulaması
+1. PROJE TALİMATI
+Sen kıdemli bir mobil uygulama mimarı, Flutter geliştiricisi, Supabase/PostgreSQL
+uzmanı, GIS/coğrafi veri uzmanı, UI/UX tasarımcısı ve drone operasyon yazılımı
+geliştiricisi gibi hareket edeceksin.
+Bu projeyi mevcut eski uygulamanın üzerine yamalar yaparak geliştirme.
+Uygulamayı ve veritabanını SIFIRDAN oluştur.
+Eski veritabanı kullanılmayacak.
+Eski tablolar, eski İngilizce tablo isimleri, eski ekran yapıları veya eski mimari referans
+alınmayacak.
+Yeni sistemin adı:
+DRONE LINK V2
+olacak.
+Amaç:
+Profesyonel ve amatör İHA pilotlarının uçuş öncesi, uçuş sırasında ve uçuş sonrasında
+ihtiyaç duyabileceği bütün operasyonel süreçleri tek bir mobil uygulamada yönetmek.
+Uygulama özellikle şu kullanım senaryosu için optimize edilecek:
+Türkiye'de, özellikle Elazığ ve çevresinde drone ile profesyonel fotoğraf/video çekimleri
+yapan bir pilotun;
+• uçuş yapacağı lokasyonu seçmesi,
+• hava durumunu incelemesi,
+• rüzgarı ve rüzgar yönünü analiz etmesi,
+• hava sahası ve NOTAM/kısıtlama bilgilerini kontrol etmesi,
+• arazi yüksekliğini incelemesi,
+• yapı ve fiziksel engelleri değerlendirmesi,
+• enerji hatlarını ve diğer tehlikeleri görmesi,
+• kalkış ve acil iniş noktaları belirlemesi,
+• uçuş risklerini değerlendirmesi,
+• uçuş checklist'ini tamamlaması,
+• uçuş rotası ve waypoint oluşturması,
+• batarya planı hazırlaması,
+• sinematik çekim planı oluşturması,
+• çekim açılarını ve hareketlerini planlaması,
+• uçuşu kaydetmesi,
+• fotoğraf/video dosyalarını uçuşa bağlaması,
+• uçuş sonrasında rapor oluşturması,
+• çekimlerini portföy olarak sergilemesi
+sağlanacaktır.
+2. ÇOK ÖNEMLİ TASARIM FELSEFESİ
+Uygulama bir "oyuncak drone uygulaması" gibi görünmeyecek.
+Bir tüketici mobil uygulaması ile profesyonel uçuş kontrol yazılımı arasında bir deneyim
+oluşturulacak.
+Arayüz:
+• profesyonel,
+• sade,
+• hızlı,
+• düşük dikkat dağıtıcı,
+• yüksek kontrastlı,
+• güneş altında okunabilir,
+• harita merkezli,
+• veri yoğun ama karmaşık olmayan,
+• modern,
+• premium
+olacak.
+Arayüz dili DJI Fly / DJI RC 2 deneyiminden İLHAM ALACAK.
+Ancak:
+• DJI logosu kullanılmayacak.
+• DJI ikonları kopyalanmayacak.
+• DJI'nin özel görselleri kullanılmayacak.
+• DJI'nin font dosyaları kopyalanmayacak.
+• DJI ekranları birebir kopyalanmayacak.
+• DJI'nin marka kimliği taklit edilmeyecek.
+Amaç:
+"DJI RC 2 kullanırken hissedilen profesyonel uçuş yazılımı hissini" özgün bir tasarım
+sistemiyle oluşturmak.
+3. TASARIM DİLİ
+Ana tema:
+PROFESSIONAL FLIGHT SYSTEM
+Tema:
+Dark / Solid Dark / High Contrast
+Arka plan:
+• çok koyu gri,
+• siyaha yakın gri,
+• düz ve sade yüzeyler.
+Tamamen siyah bir ekran kullanılmasın.
+Önerilen renk ailesi:
+Background:
+#111315
+Secondary Background:
+#181B1F
+Card:
+#202428
+Elevated Card:
+#262B30
+Primary Text:
+#F5F7F8
+Secondary Text:
+#AEB5BA
+Muted Text:
+#737B82
+Primary Accent:
+#FFFFFF
+Success:
+#3DDC84
+Warning:
+#FFB020
+Danger:
+#FF4D4F
+Info:
+#4DA3FF
+Harita üzerinde:
+Yeşil = düşük risk / uygun durum
+Sarı = dikkat
+Turuncu = yüksek dikkat
+Kırmızı = kritik uyarı
+Mavi = bilgi / navigasyon
+Mor = görev / çekim planı
+4. TYPOGRAPHY
+DJI benzeri profesyonel bir teknik arayüz hissi oluşturulacak.
+Font:
+Öncelikli olarak modern ve okunabilir bir sans-serif kullanılacak.
+Örneğin:
+Inter
+veya
+Roboto
+veya platformda uygun bulunan benzer bir font.
+Font ağırlıkları:
+Regular
+Medium
+SemiBold
+Bold
+Aşırı büyük başlıklar kullanılmayacak.
+Telemetri değerleri:
+• monospaced veya teknik görünümlü rakamlarla gösterilebilir.
+Örneğin:
+ALT 74.2 m
+SPD 4.8 m/s
+DST 328 m
+BAT 74%
+5. DİL
+Uygulamanın ana dili:
+TÜRKÇE
+Bütün kullanıcıya görünen metinler Türkçe olacak.
+Örneğin:
+Login yerine:
+Giriş Yap
+Register yerine:
+Kayıt Ol
+Dashboard yerine:
+Kokpit
+Flight Plan yerine:
+Uçuş Planı
+Checklist yerine:
+Kontrol Listesi
+Profile yerine:
+Profil
+Settings yerine:
+Ayarlar
+Shot List yerine:
+Çekim Listesi
+Risk Assessment yerine:
+Risk Analizi
+Waypoints yerine:
+Yol Noktaları
+gibi Türkçe isimler kullanılacak.
+Kod tarafında da mümkün olduğunca anlamlı Türkçe isimlendirme kullanılacak.
+6. TEKNOLOJİ MİMARİSİ
+Mobil uygulama:
+Flutter + Dart
+Backend:
+Supabase
+Database:
+PostgreSQL
+Authentication:
+Supabase Auth
+Storage:
+Supabase Storage
+Harita:
+Mapbox veya uygun modern GIS çözümü.
+Harita sağlayıcısı daha sonra değiştirilebilecek şekilde abstraction oluştur.
+Hava durumu:
+MGM ve uygun diğer güvenilir hava durumu API'leri.
+GIS / terrain:
+Güvenilir DEM/terrain verileri.
+Hava sahası:
+SHGM ve güvenilir resmi/veri sağlayıcıları.
+Önemli:
+Hiçbir kritik veri AI tarafından uydurulmayacak.
+7. MİMARİ
+Flutter uygulamasında temiz ve ölçeklenebilir mimari kullanılacak.
+Önerilen yapı:
+lib/
+core/
+theme/
+constants/
+errors/
+network/
+storage/
+utils/
+services/
+models/
+repositories/
+features/
+auth/
+home/
+profile/
+drones/
+batteries/
+locations/
+weather/
+airspace/
+risk/
+flight_planning/
+checklists/
+missions/
+shots/
+media/
+portfolio/
+settings/
+widgets/
+routes/
+Her modül kendi:
+• ekranlarını,
+• modellerini,
+• servislerini,
+• repository'lerini,
+• state yönetimini
+içerecek.
+Kod tek bir büyük dosyada yazılmayacak.
+8. STATE MANAGEMENT
+Riverpod / Bloc / Cubit gibi profesyonel bir state management sistemi kullan.
+Basit ekranlar için setState kullanılabilir.
+Ancak:
+• authentication,
+• hava durumu,
+• harita,
+• uçuş planı,
+• drone,
+• batarya,
+• risk,
+• checklist
+gibi merkezi durumlar global state management ile yönetilecek.
+9. AUTHENTICATION
+Uygulama açıldığında kullanıcı:
+• Giriş Yap
+• Kayıt Ol
+• Şifremi Unuttum
+ekranlarını görecek.
+10. KAYIT OL EKRANI
+Alanlar:
+Ad Soyad
+E-posta
+Telefon
+Şifre
+Şifre Tekrar
+Kullanım koşulları onayı
+Gizlilik politikası onayı
+Opsiyonel:
+İHA pilot bilgileri
+SHGM kayıt numarası
+Lisans türü
+11. ŞİFRE GÜVENLİK BAR'I
+Kayıt ekranındaki şifre alanının altında gerçek zamanlı güvenlik göstergesi olacak.
+Örneğin:
+Çok Zayıf
+Zayıf
+Orta
+Güçlü
+Çok Güçlü
+Bar renkleri:
+Kırmızı
+Turuncu
+Sarı
+Açık yeşil
+Yeşil
+Şifre kontrol kriterleri:
+• minimum uzunluk,
+• büyük harf,
+• küçük harf,
+• rakam,
+• özel karakter,
+• yaygın şifre kontrolü.
+Örnek:
+Şifre güvenliği:
+████████░░
+Güçlü
+Altında:
+✓ En az 8 karakter
+✓ Büyük harf içeriyor
+✓ Küçük harf içeriyor
+✓ Rakam içeriyor
+✓ Özel karakter içeriyor
+gösterilebilir.
+Şifre hiçbir zaman plaintext olarak veritabanına kaydedilmeyecek.
+Supabase Auth kullanılacak.
+12. GİRİŞ EKRANI
+Logo:
+DRONE LINK
+Alt başlık:
+PROFESSIONAL FLIGHT SYSTEM
+Alanlar:
+E-posta
+Şifre
+Şifreyi göster/gizle
+Beni hatırla
+Giriş Yap
+Şifremi Unuttum
+Kayıt Ol
+Loading sırasında profesyonel minimal loading göstergesi kullanılacak.
+13. ŞİFREMİ UNUTTUM
+E-posta girilecek.
+Supabase üzerinden güvenli password reset işlemi yapılacak.
+Kullanıcıya:
+"Şifre yenileme bağlantısı e-posta adresinize gönderildi."
+mesajı gösterilecek.
+14. ANA EKRAN / KOKPİT
+Ana ekran klasik dashboard gibi görünmeyecek.
+DJI benzeri profesyonel kokpit hissi verecek.
+Üst bölüm:
+Profil
+Konum
+Bildirim
+Ayarlar
+Orta bölüm:
+Hızlı durum kartları.
+Örneğin:
+BATARYA
+74%
+DRONE
+Hazır
+GPS
+Güçlü
+HAVA
+Uygun
+RİSK
+Düşük
+15. ANA AKSİYONLAR
+Kokpitin merkezinde büyük butonlar:
+UÇUŞ PLANLA
+SAHA ANALİZİ
+ÇEKİM PLANI
+UÇUŞLARIM
+Küçük aksiyonlar:
+Drone'larım
+Bataryalarım
+Lokasyonlarım
+Portföyüm
+16. PROFİL SAYFASI
+Profil ekranı profesyonel ve sade olacak.
+Üst:
+Profil fotoğrafı
+Ad Soyad
+Pilot türü
+Lisans bilgisi
+SHGM kayıt numarası
+İstatistikler:
+Toplam uçuş
+Toplam uçuş süresi
+Toplam lokasyon
+Toplam çekim
+Portföy sayısı
+17. PROFİL GÜNCELLEME
+Profil ekranında:
+PROFİLİ DÜZENLE
+butonu olacak.
+Alanlar:
+Ad Soyad
+Telefon
+E-posta
+Profil fotoğrafı
+Biyografi
+SHGM kayıt no
+Lisans türü
+Lisans numarası
+Lisans geçerlilik tarihi
+Kaydet
+İptal
+Kaydetme sırasında:
+Loading
+Başarılı mesajı
+Hata mesajı
+kullanılacak.
+Kullanıcı değişiklik yapmadan kaydetmeye basarsa:
+"Değiştirilecek bilgi bulunmuyor."
+gibi mesaj göster.
+18. DRONE ENVANTERİ
+Drone'larım ekranı.
+Kart:
+DRONE
+Marka
+Model
+Seri numarası
+Batarya
+Durum
+Aktif/Pasif
+Örneğin:
+DJI
+Lito X1
+BAT 82%
+HAZIR
+19. DRONE EKLE
+Alanlar:
+Marka
+Model
+Seri numarası
+Ağırlık
+Maksimum uçuş süresi
+Maksimum yatay hız
+Üretici tarafından belirtilen rüzgar dayanımı
+Kamera
+Gimbal
+GPS
+Engel algılama
+Notlar
+20. BATARYA YÖNETİMİ
+Her drone'a birden fazla batarya bağlanabilecek.
+Batarya kartı:
+Batarya 01
+Şarj:
+87%
+Sağlık:
+96%
+Döngü:
+34
+Durum:
+Hazır
+Batarya geçmişi tutulacak.
+21. LOKASYON YÖNETİMİ
+Kullanıcı lokasyon kaydedebilecek.
+Örnek:
+Hazar Gölü
+Palu Kalesi
+Hazarbaba Kayak Merkezi
+Karaleylek Kanyonu
+Çırçır Şelalesi
+Keban Barajı
+Buzluk Mağarası
+Hüseynik Yolu
+Meteris Meydanı
+Cip Mesire Alanı
+Saklıkapı Kanyonu
+Lokasyon kartında:
+Konum
+Lokasyon tipi
+Çekim durumu
+Son uçuş
+Risk durumu
+Favori
+22. HARİTA SİSTEMİ
+Harita uygulamanın en önemli bileşenlerinden biri.
+Harita:
+• yüksek kaliteli,
+• akıcı,
+• karanlık tema destekli,
+• uydu,
+• standart,
+• terrain
+modlarına sahip olacak.
+Harita üzerinde:
+Kullanıcı konumu
+Drone konumu
+Home Point
+Kalkış noktası
+Acil iniş noktası
+Waypoint
+Rota
+Tehlikeler
+Enerji hatları
+Yapılar
+Hava sahası
+NOTAM
+Risk alanları
+gösterilebilecek.
+23. HARİTA KATMANLARI
+Katman menüsü:
+Hava Sahası
+NOTAM
+Arazi
+Yapılar
+Enerji Hatları
+Yollar
+Yerleşim
+Kalkış Alanları
+Acil İniş Alanları
+Risk Bölgeleri
+Çekim Noktaları
+Waypointler
+olacak.
+Her katman açılıp kapatılabilecek.
+24. SAHA ANALİZİ
+Kullanıcı haritada bir nokta seçtiğinde:
+SAHA ANALİZİ
+açılacak.
+Gösterilecek:
+Enlem
+Boylam
+Arazi yüksekliği
+Deniz seviyesinden yükseklik
+Tahmini çevre yapı yüksekliği
+Arazi eğimi
+En yakın engel
+En yakın enerji hattı
+Hava sahası durumu
+Rüzgar
+Hava durumu
+Güneş yönü
+Gün doğumu
+Gün batımı
+Golden Hour
+25. YÜKSEKLİK SİSTEMİ
+ÇOK ÖNEMLİ:
+Yükseklik değerleri AI tarafından tahmin edilip uydurulmayacak.
+Gerçek veri kullanılacak.
+Sistem:
+DEM / terrain verisi
+GPS/GNSS
+cihaz konumu
+harita verisi
+kullanarak hesaplama yapacak.
+İki farklı yükseklik açıkça gösterilecek:
+MSL:
+Deniz seviyesine göre yükseklik.
+AGL:
+Yer seviyesine göre yükseklik.
+Örneğin:
+MSL: 1.284 m
+AGL: 74 m
+Kullanıcı bu iki değeri birbirine karıştırmayacak.
+26. AI İRTİFA / YÜKSEKLİK ASİSTANI
+AI kullanılabilir ancak AI yalnızca gerçek verileri yorumlayacak.
+AI:
+• terrain verisini,
+• yapı yüksekliğini,
+• uçuş planını,
+• rüzgarı,
+• hava durumunu
+analiz edebilir.
+Örneğin:
+"Bu rotada arazi yükselmesi nedeniyle irtifa değişimi gerekiyor."
+gibi öneri sunabilir.
+Ancak:
+AI'nın gerçek olmayan bir yüksekliği kesin veri gibi göstermesi yasaktır.
+27. HAVA DURUMU
+Saatlik hava durumu.
+Göster:
+Sıcaklık
+Hissedilen
+Rüzgar
+Rüzgar yönü
+Hamleli rüzgar
+Nem
+Yağış ihtimali
+Yağış miktarı
+Görüş
+Bulutluluk
+Basınç
+28. RÜZGAR ANALİZİ
+Sadece:
+"Rüzgar 14 km/h"
+gösterme.
+Rüzgar yönünü de göster.
+Örneğin:
+14 km/h
+Batı → Doğu
+Ayrıca saatlik grafik:
+07:00 8 km/h
+08:00 10 km/h
+09:00 13 km/h
+10:00 17 km/h
+11:00 21 km/h
+12:00 24 km/h
+gibi.
+29. ROTA-RÜZGAR ANALİZİ
+Uçuş planı oluşturulduktan sonra:
+Kalkış
+Görev
+Dönüş
+ayrı analiz edilecek.
+Sistem:
+Rüzgarın rota üzerindeki etkisini
+tahmini olarak hesaplayabilir.
+Ancak sonuç:
+"Kesin güvenli"
+şeklinde sunulmayacak.
+Sadece:
+"Dikkat"
+"Rüzgar dönüş yönünde"
+"Rüzgar şiddeti artıyor"
+gibi bilgi verilecek.
+30. GÜNEŞ ANALİZİ
+Lokasyon için:
+Gün doğumu
+Gün batımı
+Güneş azimut
+Güneş yüksekliği
+Golden Hour
+Blue Hour
+hesaplanacak.
+Örneğin:
+GOLDEN HOUR
+18:04 - 18:41
+Güneş yönü:
+Batı-Güneybatı
+31. HAVA SAHASI
+Hava sahası modülü gerçek veri kaynakları ile çalışacak.
+Kullanıcı seçilen lokasyon için:
+Normal
+Dikkat
+Kısıtlı
+Uyarı
+NOTAM
+gibi durumları görebilecek.
+Her bilgi için:
+Kaynak
+Kaynak tarihi
+Geçerlilik süresi
+gösterilecek.
+Eski veri "güncel" olarak gösterilmeyecek.
+32. RİSK ANALİZ MOTORU
+Risk sistemi aşağıdaki başlıkları değerlendirecek:
+Hava
+Rüzgar
+Yağış
+Görüş
+Hava sahası
+İnsan yoğunluğu
+Yapılar
+Enerji hatları
+Arazi
+GPS
+Kalkış alanı
+Acil iniş alanı
+Görev karmaşıklığı
+Risk sonuçları:
+Düşük
+Orta
+Yüksek
+Kritik
+Ancak uygulama kendi başına resmi uçuş izni veya hukuki uygunluk kararı vermeyecek.
+Risk analizi sadece karar destek sistemidir.
+33. TEHLİKE VERİTABANI
+Haritaya tehlike eklenebilecek.
+Türler:
+Bina
+Elektrik hattı
+Elektrik direği
+Anten
+Kule
+Ağaç
+Vinç
+Kaya
+Dağ
+İnsan yoğunluğu
+Yol
+Araç
+Diğer
+Her tehlike:
+Konum
+Yükseklik
+Mesafe
+Risk seviyesi
+Kaynak
+Fotoğraf
+ile kaydedilecek.
+34. SAHA KEŞFİ MODU
+Pilot uçuş yapmadan önce sahaya gidebilir.
+SAHA KEŞFİ
+Kontrol listesi:
+Kalkış noktası
+Görüş hattı
+İnsan yoğunluğu
+Elektrik hattı
+Ağaç
+Bina
+Direk
+Acil iniş
+GPS
+Rüzgar
+Görüş
+Kayıtlı fiziksel engeller
+kontrol edilecek.
+Pilot sahadan fotoğraf çekip sisteme ekleyebilecek.
+35. KALKIŞ / ACİL İNİŞ NOKTALARI
+Haritada:
+HOME
+ALTERNATİF HOME
+EMERGENCY LANDING
+noktaları oluşturulabilecek.
+Her noktaya:
+Ad
+Koordinat
+Arazi yüksekliği
+Açıklama
+Fotoğraf
+Uygunluk
+eklenebilecek.
+36. UÇUŞ PLANLAYICI
+Yeni uçuş planı:
+Ad
+Lokasyon
+Drone
+Tarih
+Saat
+Uçuş tipi
+Maksimum irtifa
+Maksimum hız
+Terrain Follow
+Gimbal açısı
+Batarya rezervi
+oluşturulabilecek.
+37. WAYPOINT SİSTEMİ
+Haritaya waypoint eklenebilecek.
+Her waypoint:
+Sıra
+Enlem
+Boylam
+İrtifa
+Hız
+Gimbal açısı
+Heading
+Bekleme süresi
+Not
+ile kaydedilecek.
+Waypoint sürüklenerek taşınabilecek.
+Waypoint silinebilecek.
+Waypoint sırası değiştirilebilecek.
+38. 3D TERRAIN
+Mümkün olduğunda 3D terrain görünümü kullanılacak.
+Pilot:
+Dağ
+vadi
+kanyon
+göl
+tepe
+yapı
+gibi araziyi üç boyutlu görebilecek.
+Uçuş rotası terrain üzerinde gösterilecek.
+Arazi ile rota arasındaki yükseklik farkı analiz edilebilecek.
+39. UÇUŞ KONTROL LİSTESİ
+Checklist kategorileri:
+DRONE
+BATARYA
+KUMANDA
+GPS
+SİSTEM
+KAMERA
+HAVA
+SAHA
+HAVA SAHASI
+UÇUŞ
+olacak.
+Örnek:
+✓ Pervane kontrol edildi
+✓ Motor kontrol edildi
+✓ Batarya kontrol edildi
+✓ GPS kontrol edildi
+✓ Home Point kontrol edildi
+✓ RTH kontrol edildi
+✓ SD kart kontrol edildi
+✓ Rüzgar kontrol edildi
+✓ Hava sahası kontrol edildi
+✓ Acil iniş alanı belirlendi
+Her madde:
+Zorunlu / opsiyonel
+olabilecek.
+Zorunlu maddeler tamamlanmadan uçuş planı "Hazır" durumuna geçmeyecek.
+40. BATARYA PLANLAYICI
+Görev için kullanılacak bataryalar seçilebilecek.
+Sistem:
+Tahmini uçuş süresi
+Görev süresi
+Dönüş rezervi
+Batarya sayısı
+hesaplayacak.
+Örneğin:
+BATARYA 1
+Establishing
+Orbit
+Reveal
+Dönüş
+BATARYA 2
+Top Down
+Tracking
+Golden Hour
+Backup
+41. ÇEKİM ASİSTANI
+Uygulamanın en önemli özelliklerinden biri olacak.
+Pilot lokasyon seçtiğinde:
+"Bu lokasyon için çekim planı oluştur"
+diyebilecek.
+Sistem çekim türleri önerecek:
+Establishing
+Push In
+Pull Out
+Reveal
+Orbit
+Top Down
+Tracking
+Parallax
+Side Pass
+Vertical Rise
+Vertical Descent
+Low Pass
+High Wide Shot
+gibi.
+42. SHOT LIST
+Örnek:
+PALU KALESİ
+SHOT 01
+Establishing
+40 m
+2 m/s
+Gimbal -20°
+20 saniye
+SHOT 02
+Reveal
+30 → 60 m
+Gimbal -45 → -15°
+SHOT 03
+Orbit
+80 m radius
+360°
+SHOT 04
+Top Down
+60 m
+-90°
+Her çekim:
+Taslak
+Hazır
+Çekildi
+Tekrar gerekli
+olarak işaretlenebilecek.
+43. AI ÇEKİM PLANI
+AI'ya:
+"Bu lokasyonda 20 dakikalık sinematik çekim planı oluştur"
+denilebilecek.
+AI:
+• lokasyon türünü,
+• güneş yönünü,
+• zamanı,
+• hava durumunu,
+• rüzgarı,
+• terrain bilgisini,
+• mevcut uçuş planını
+kullanarak çekim önerileri oluşturacak.
+Ancak AI gerçek olmayan veriler üretmeyecek.
+AI önerisinin altında:
+"Kullanılan veriler"
+bölümü bulunacak.
+44. KAMERA ASİSTANI
+Kamera için öneri sistemi.
+Video:
+FPS
+Shutter
+ISO
+ND
+White Balance
+Resolution
+gibi parametreleri gösterecek.
+Bunlar:
+ÖNERİ
+olarak gösterilecek.
+Kesin zorunluluk olarak gösterilmeyecek.
+Drone modelinin desteklemediği kamera özellikleri gösterilmeyecek.
+45. UÇUŞ MODU ÖNERİSİ
+Drone destekliyorsa:
+Cine
+Normal
+Sport
+gibi modlar gösterilecek.
+Sinematik çekimlerde daha kontrollü hareket sağlayan modlar önerilebilecek.
+Sport gibi hızlı modlarda ilgili güvenlik uyarıları gösterilecek.
+46. UÇUŞ EKRANI / KOKPİT
+Uçuş sırasında profesyonel telemetri ekranı.
+Üst:
+GPS
+Sinyal
+Drone durumu
+Batarya
+Orta:
+Harita / görev
+Alt:
+ALT
+SPD
+DIST
+HOME
+Battery
+Flight Time
+Örnek:
+ALT 74.2 m
+SPD 4.8 m/s
+DST 328 m
+BAT 74%
+47. TELEMETRİ
+Mümkün olan gerçek bağlantılar kullanılır.
+AI tarafından sahte telemetri üretilmeyecek.
+Gerçek drone SDK/API bağlantısı yoksa demo verisi açıkça:
+DEMO
+olarak işaretlenecek.
+48. DJI SDK KONUSU
+DJI entegrasyonu yapılacaksa kullanılan drone modelinin gerçekten desteklediği
+SDK/API araştırılacak.
+SDK desteği olmayan bir drone için sahte entegrasyon yapılmayacak.
+Uygulama "bağlandı" diyerek sahte bağlantı göstermeyecek.
+SDK/API desteği varsa:
+• telemetry
+• battery
+• GPS
+• altitude
+• speed
+• flight mode
+• camera
+• gimbal
+gibi veriler alınabilecek.
+49. UÇUŞ KAYDI
+Uçuş tamamlandığında:
+Tarih
+Saat
+Lokasyon
+Drone
+Batarya
+Süre
+Maksimum irtifa
+Maksimum hız
+Mesafe
+Başlangıç bataryası
+Bitiş bataryası
+Checklist
+Risk analizi
+uçuş planı
+ile birlikte kaydedilecek.
+50. UÇUŞ RAPORU
+Uçuş sonrası:
+UÇUŞ RAPORU
+Palu Kalesi
+21.09.2026
+Süre: 31 dk
+Max irtifa: 74 m
+Mesafe: 4.8 km
+Batarya: 2
+Ortalama rüzgar: 14 km/h
+Çekim: 8 shot
+Başarılı: 7
+Tekrar: 1
+şeklinde gösterilecek.
+51. FOTOĞRAF / VİDEO ARŞİVİ
+Medya dosyaları:
+Fotoğraf
+Video
+Thumbnail
+Dosya boyutu
+Çekim tarihi
+Lokasyon
+Uçuş
+Shot
+ile ilişkilendirilecek.
+52. MEDYA DEPOLAMA
+Supabase Storage kullanılacak.
+Bucket yapısı:
+profil
+drone-fotograflari
+saha-fotograflari
+ucus-medyalari
+portfoy
+olacak.
+Storage güvenliği RLS ve erişim politikaları ile sağlanacak.
+Kullanıcının dosyası başka kullanıcı tarafından görülemeyecek.
+Herkese açık portföy medyaları için kontrollü public erişim kullanılabilecek.
+53. PORTFÖY
+Kullanıcı çektiği fotoğraf ve videoları portföyüne ekleyebilecek.
+Portföy:
+Başlık
+Açıklama
+Kapak
+Lokasyon
+Tarih
+Medya
+olacak.
+Örneğin:
+MEHMET GÜÇLÜ
+DRONE PORTFOLIO
+ELAZIĞ
+Hazar Gölü
+Palu Kalesi
+Keban
+Karaleylek
+Hazarbaba
+vb.
+54. PORTFÖY PAYLAŞIMI
+Her portföye:
+benzersiz slug
+oluşturulacak.
+Örneğin:
+/portfolio/mehmet-guclu
+veya
+/portfolio/elazig-drone
+gibi.
+Paylaşılabilir.
+QR kod oluşturulabilir.
+55. BİLDİRİMLER
+Bildirim sistemi:
+Hava değişti
+Rüzgar arttı
+Uçuş planı yaklaşıyor
+Batarya düşük
+Lisans tarihi yaklaşıyor
+Checklist tamamlanmadı
+NOTAM değişti
+gibi bildirimleri destekleyecek.
+56. AYARLAR
+Ayarlar ekranı:
+Profil
+Drone
+Bildirimler
+Harita
+Birimler
+Dil
+Tema
+Güvenlik
+Gizlilik
+Veriler
+Depolama
+Hakkında
+olacak.
+57. BİRİM AYARLARI
+Kullanıcı:
+metrik
+ve uygun diğer birimleri seçebilecek.
+Örneğin:
+m
+km
+km/h
+m/s
+feet
+gibi.
+Varsayılan:
+Türkiye için metrik.
+58. OFFLINE MOD
+Çok önemli.
+Drone operasyonlarında internet her zaman olmayabilir.
+Bu nedenle:
+• daha önce açılmış haritalar,
+• uçuş planları,
+• checklist,
+• lokasyonlar,
+• drone bilgileri,
+• çekim planları
+offline erişilebilir olacak.
+İnternet geldiğinde senkronizasyon yapılacak.
+59. VERİ SENKRONİZASYONU
+Offline değişiklikler:
+yerel veritabanına kaydedilecek.
+Internet geldiğinde:
+Supabase ile senkronize edilecek.
+Çakışma durumunda veri kaybı yaşanmayacak.
+60. SUPABASE VERİTABANI
+Türkçe tablo isimleri kullanılacak.
+Ana tablolar:
+profiller
+dronelar
+bataryalar
+lokasyonlar
+tehlikeler
+kalkis_inis_noktalari
+hava_durumu_kayitlari
+hava_sahasi_uyarilari
+risk_degerlendirmeleri
+ucus_planlari
+yol_noktalari
+kontrol_listesi_sablonlari
+kontrol_listesi_maddeleri
+ucus_kontrol_sonuclari
+ucuslar
+cekim_listeleri
+cekimler
+medya_dosyalari
+portfoyler
+portfoy_medyalari
+olacak.
+61. VERİTABANI GÜVENLİĞİ
+Her kullanıcı yalnızca kendi özel verilerini görebilecek.
+Supabase RLS zorunlu.
+Örneğin:
+Bir kullanıcı başka kullanıcının:
+• drone'una,
+• bataryasına,
+• uçuşuna,
+• uçuş planına,
+• özel fotoğraflarına,
+• özel lokasyonlarına
+erişemeyecek.
+Public portföyler özel olarak işaretlenecek.
+62. PROFİL TRIGGER
+Yeni kullanıcı kayıt olduğunda:
+profiller tablosunda otomatik profil oluşturulacak.
+Auth kullanıcı ID ile profile ID aynı olacak.
+63. HATA YÖNETİMİ
+Her API çağrısı:
+Loading
+Success
+Empty
+Error
+Retry
+durumlarını destekleyecek.
+Örneğin:
+"Hava durumu alınamadı."
+altında:
+Tekrar Dene
+butonu.
+Uygulama çökmeyecek.
+64. EMPTY STATE
+Her liste boş olduğunda boş beyaz ekran göstermeyin.
+Örneğin:
+Henüz drone eklemediniz.
+[Drone Ekle]
+veya:
+Henüz uçuş planınız yok.
+[Uçuş Planı Oluştur]
+65. LOADING
+Her yerde basit CircularProgressIndicator kullanılmasın.
+Mümkün olduğunda:
+Skeleton
+Shimmer
+veya profesyonel minimal loading animasyonları kullanılacak.
+66. BUTON TASARIMI
+Butonlar:
+çok yuvarlak,
+oyuncak gibi,
+fazla renkli
+olmayacak.
+Profesyonel rectangular / hafif radius tasarımı.
+Örneğin:
+12 px radius.
+Primary:
+beyaz veya accent.
+Secondary:
+koyu gri.
+Danger:
+kırmızı.
+67. BOTTOM NAVIGATION
+Ana navigasyon:
+Kokpit
+Harita
+Uçuşlar
+Çekimler
+Profil
+olabilir.
+Ancak uçuş ekranında bottom navigation gizlenebilir.
+Uçuş sırasında ekran mümkün olduğunca temiz olmalı.
+68. ANİMASYON
+Animasyonlar hızlı ve profesyonel olacak.
+Örneğin:
+150-250 ms
+Arayüz geçişlerinde:
+Fade
+Slide
+Scale
+kullanılabilir.
+Aşırı animasyon kullanılmayacak.
+69. HAPTIC FEEDBACK
+Desteklenen cihazlarda:
+• kritik uyarı,
+• checklist tamamlandı,
+• waypoint eklendi,
+• kayıt başladı
+gibi işlemlerde hafif haptic feedback kullanılabilir.
+70. GÜNEŞ ALTINDA OKUNABİLİRLİK
+Bu çok önemli.
+DJI RC 2 benzeri kullanım düşün.
+Bu yüzden:
+• düşük kontrastlı gri metin kullanma,
+• ince font kullanma,
+• küçük kritik bilgi kullanma,
+• önemli değerleri sadece renkle anlatma.
+Örneğin:
+BATARYA %20
+kırmızı + ikon + metin olarak gösterilsin.
+71. ERİŞİLEBİLİRLİK
+Text scaling destekle.
+Touch target minimum yaklaşık 44-48 px.
+Renk körlüğünde sadece renk ile durum anlatma.
+Örneğin:
+ UYGUN
+ DİKKAT
+ KRİTİK
+72. GÜVENLİK
+API anahtarları Flutter içine hardcode edilmeyecek.
+Gizli API key:
+Supabase Edge Functions / güvenli backend üzerinden kullanılacak.
+Özellikle:
+• MGM özel anahtarları,
+• harita servis anahtarları,
+• AI API anahtarları
+uygulamanın kaynak koduna yazılmayacak.
+73. AI MİMARİSİ
+AI yalnızca karar destek sistemi olacak.
+AI:
+• çekim planı oluşturabilir,
+• hava verisini yorumlayabilir,
+• risk açıklaması oluşturabilir,
+• uçuş planını açıklayabilir,
+• lokasyon hakkında çekim önerisi verebilir,
+• shot list oluşturabilir.
+AI:
+• sahte hava verisi üretemez,
+• sahte irtifa üretemez,
+• sahte NOTAM üretemez,
+• uçuş izni varmış gibi davranamaz,
+• resmi mevzuat kararı veremez,
+• gerçek telemetri yoksa varmış gibi gösteremez.
+74. AI VERİ KAYNAKLARI
+AI'ya veri gönderilirken:
+Kaynak
+Tarih
+Saat
+Konum
+ölçüm
+birimleri
+verilecek.
+AI cevabında mümkünse:
+"Bu öneri şu verilere dayanmaktadır."
+bölümü olacak.
+75. YAPAY ZEKA İRTİFA ÖLÇÜMÜ
+AI hiçbir zaman kendi başına:
+"Bu alan 82 metre."
+demeyecek.
+Bunun yerine:
+Terrain API:
+82 m
+veya:
+GPS:
+81.6 m
+veya:
+DEM:
+82.4 m
+gibi gerçek kaynaklardan veri alınacak.
+AI yalnızca bu veriyi yorumlayacak.
+76. FOTOĞRAFTAN ENGEL ANALİZİ
+İleri aşamada kullanıcı sahadan fotoğraf çekebilir.
+AI görüntü analiz sistemi:
+• bina,
+• direk,
+• enerji hattı,
+• ağaç,
+• kaya,
+• vinç,
+• araç,
+• insan yoğunluğu
+gibi potansiyel engelleri tespit etmeye çalışabilir.
+Sonuç:
+"Potansiyel engel"
+olarak gösterilecek.
+AI tespitinin kesin fiziksel ölçüm olmadığı açıkça belirtilecek.
+77. PROFESYONEL RİSK RAPORU
+Her uçuş planı için:
+RİSK RAPORU
+oluşturulabilir.
+İçerik:
+Lokasyon
+Tarih
+Hava
+Rüzgar
+Hava sahası
+Tehlikeler
+Arazi
+Riskler
+Kalkış noktası
+Acil iniş
+Uçuş planı
+Checklist
+Pilot
+Drone
+olacak.
+PDF olarak dışa aktarılabilir.
+78. UÇUŞ KAYDI EXPORT
+Uçuşlar:
+PDF
+CSV
+JSON
+olarak dışa aktarılabilir.
+79. PROFESYONEL RAPOR TASARIMI
+PDF raporu:
+DRONE LINK
+FLIGHT REPORT
+Pilot
+Drone
+Lokasyon
+Tarih
+Hava
+Rüzgar
+Risk
+Rota
+Checklist
+Shot List
+uçuş istatistikleri
+şeklinde profesyonel görünmeli.
+80. ELazığ LOKASYONLARI
+İlk demo/veri setinde şu lokasyonlar bulunabilecek:
+Hazar Gölü
+Hazarbaba Kayak Merkezi
+Saklıkapı Kanyonu
+Baskil Karaleylek Kanyonu
+Çırçır Şelalesi
+Cip Mesire Alanı
+Palu Kalesi
+Keban Barajı
+Hüseynik Yolu
+Meteris Meydanı
+Buzluk Mağarası
+Bu lokasyonlar örnek başlangıç verileridir.
+Gerçek koordinatlar güvenilir veri kaynağından doğrulanmadan hardcode edilmemeli.
+81. FAVORİ LOKASYONLAR
+Lokasyon favoriye alınabilecek.
+Favoriler:
+Kokpit
+Harita
+Lokasyonlarım
+ekranlarında gösterilebilecek.
+82. ARAMA
+Lokasyon araması:
+Hazar Gölü
+Palu
+Keban
+Baskil
+gibi isimlerle çalışacak.
+Haritada koordinat araması da desteklenecek.
+83. GPS / KONUM İZNİ
+Konum izni ilk açılışta körlemesine istenmeyecek.
+Kullanıcı konum özelliğini kullanmak istediğinde açıklama gösterilecek:
+"Yakınınızdaki uçuş alanlarını ve mevcut konumunuzu haritada göstermek için konum
+izni gereklidir."
+Sonra izin istenecek.
+84. İZİN YÖNETİMİ
+Gerekli izinler:
+Konum
+Kamera
+Fotoğraf/Galeri
+Bildirim
+Bluetooth
+gibi özelliklere göre istenecek.
+Bluetooth sadece gerçekten gerekli olduğunda istenecek.
+85. GİZLİLİK
+Kullanıcının:
+• özel lokasyonları,
+• uçuşları,
+• fotoğrafları,
+• videoları,
+• drone bilgileri
+başka kullanıcılara gösterilmeyecek.
+Konum verileri gereksiz yere toplanmayacak.
+86. OFFLINE GÜVENLİK
+Offline modda kullanıcı:
+• checklist,
+• uçuş planı,
+• kayıtlı lokasyon,
+• çekim planı
+kullanabilecek.
+Ancak güncel olmayan:
+• hava durumu,
+• NOTAM,
+• hava sahası
+verileri açıkça:
+"Son güncelleme: ..."
+şeklinde gösterilecek.
+87. VERİ TAZELİĞİ
+Her kritik veride:
+Son güncelleme
+kaynak
+geçerlilik
+gösterilecek.
+Örneğin:
+Hava durumu
+Güncellendi: 15:30
+NOTAM
+Son güncelleme: 14:10
+gibi.
+88. RESMİ VERİ / AI AYRIMI
+UI'da veri kaynağı açıkça gösterilecek.
+Örneğin:
+Kaynak:
+MGM
+veya:
+Kaynak:
+SHGM
+veya:
+Kaynak:
+Terrain Data
+veya:
+AI ÖNERİSİ
+AI önerisi ile resmi veri aynı görsel ağırlıkta gösterilmeyecek.
+89. KRİTİK UYARI SİSTEMİ
+Örneğin:
+Kritik hava sahası uyarısı.
+Ekranın üstünde:
+⚠ KRİTİK UYARI
+ve altında:
+"Seçilen uçuş alanında ilgili hava sahası/kısıtlama verisi bulundu."
+Kaynak ve tarih gösterilecek.
+Kullanıcı:
+Detayları Gör
+butonuna basabilecek.
+90. UÇUŞA HAZIRLIK EKRANI
+Uçuş başlamadan önce:
+UÇUŞA HAZIRLIK
+Drone
+Batarya
+Hava
+Rüzgar
+Hava sahası
+Risk
+Checklist
+Uçuş planı
+Kalkış noktası
+Acil iniş
+Shot List
+kontrol edilecek.
+Eksik varsa:
+"Hazır değil"
+gösterilecek.
+91. UÇUŞ HAZIR DURUMU
+Her şey tamamlanırsa:
+✓ Drone
+✓ Batarya
+✓ Hava
+✓ Hava sahası
+✓ Risk
+✓ Checklist
+✓ Uçuş planı
+durumu:
+HAZIR
+olacak.
+92. TASARIMDE DJI'dan İLHAM ALINACAK DETAYLAR
+Özellikle şu UX prensiplerinden ilham alın:
+• yüksek kontrast,
+• sade koyu arayüz,
+• harita merkezli çalışma,
+• telemetri değerlerinin kolay okunması,
+• kritik bilgilerin üst seviyede bulunması,
+• kamera/çekim kontrollerine hızlı erişim,
+• kartların gereksiz gölgelerle boğulmaması,
+• küçük ama okunabilir ikonlar,
+• profesyonel teknik bilgi gösterimi,
+• hızlı geçişler,
+• sade ayarlar ekranı.
+Ancak arayüz birebir DJI kopyası olmayacak.
+93. ÖRNEK KOKPİT
+Ekran:
+DRONE LINK
+GPS ● SIGNAL ● BAT 82%
+ UÇUŞ HAZIR
+ALT
+74.2 m
+SPD
+4.8 m/s
+DST
+328 m
+[ HARİTA ]
+HAVA
+24°C
+RÜZGAR
+14 km/h → Batı
+RİSK
+DÜŞÜK
+[ UÇUŞ PLANLA ]
+[ SAHA ANALİZİ ]
+94. PROFESYONEL HARİTA KOKPİTİ
+Harita mümkün olduğunca büyük olacak.
+Üzerinde:
+Drone
+Home
+Route
+Waypoint
+Danger
+Airspace
+gösterilecek.
+Harita üzerinde gereksiz UI bulunmayacak.
+95. KAMERA ÇEKİM EKRANI
+Çekim planı seçildiğinde:
+SHOT 03
+ORBIT
+ALT 45m
+SPD 2m/s
+GIMBAL -30°
+360°
+şeklinde gösterilecek.
+Kullanıcı:
+Başlat
+Tamamlandı
+Tekrar Çek
+Not
+butonlarını görebilecek.
+96. UÇUŞLARIM
+Liste:
+Bugün
+Bu hafta
+Bu ay
+Tüm zamanlar
+filtreleri.
+Her uçuş:
+Lokasyon
+Tarih
+Süre
+Drone
+Risk
+Durum
+gösterecek.
+97. İSTATİSTİKLER
+Pilot profilinde:
+Toplam uçuş
+Toplam süre
+Toplam mesafe
+En uzun uçuş
+En çok kullanılan drone
+En çok çekim yapılan lokasyon
+Toplam çekim
+başarılı shot
+gibi istatistikler.
+98. PORTFÖY ANALİTİĞİ
+İleri aşamada:
+Toplam medya
+Lokasyon sayısı
+Portföy görüntülenme
+Favori içerikler
+gibi bilgiler eklenebilir.
+99. UYGULAMA PERFORMANSI
+Harita ekranı ağır çalışmayacak.
+Lazy loading.
+Pagination.
+Image caching.
+Thumbnail kullanımı.
+Database query optimizasyonu.
+Index.
+Offline cache.
+gerektiğinde kullanılacak.
+100. VERİTABANI
+PostgreSQL ilişkileri doğru kurulacak.
+Foreign key kullanılacak.
+Cascade/delete davranışları bilinçli belirlenecek.
+RLS tüm kullanıcıya özel tablolarda zorunlu olacak.
+101. SUPABASE STORAGE
+Dosyalar kullanıcı bazlı klasörlerde tutulabilir.
+Örnek:
+kullanici_id/
+profil/
+ucuslar/
+cekidler/
+portfoy/
+Her dosya için metadata database'de tutulacak.
+102. UYGULAMA KURALLARI
+Asla:
+fake telemetry
+fake weather
+fake GPS
+fake altitude
+fake NOTAM
+fake airspace
+fake API success
+kullanma.
+Bir servis çalışmıyorsa:
+"Veri alınamadı."
+göster.
+103. DEMO MODU
+Geliştirme sırasında DEMO MODE oluşturulabilir.
+Demo verilerinin tamamı:
+DEMO
+etiketiyle gösterilecek.
+Production'da demo verisi gerçek veri gibi gösterilmeyecek.
+104. TEST
+Unit test:
+Risk hesaplama
+Batarya hesaplama
+mesafe
+irtifa
+waypoint
+shot duration
+gibi fonksiyonlar için.
+Widget test:
+Login
+Register
+Profile
+Drone
+Flight Plan
+Checklist
+Map
+Portfolio
+için.
+Integration test:
+Supabase authentication
+Database
+Storage
+gibi.
+105. FORM VALIDASYONU
+Her formda:
+Boş alan
+Geçersiz e-posta
+Geçersiz telefon
+Çok kısa şifre
+Şifre eşleşmemesi
+Negatif değer
+Geçersiz koordinat
+Geçersiz irtifa
+kontrol edilecek.
+106. SAYISAL ALANLAR
+İrtifa:
+negatif olamaz.
+Koordinat:
+enlem -90 / +90
+boylam -180 / +180
+Hız:
+negatif olamaz.
+Batarya:
+0-100
+Risk puanı:
+belirlenen aralık dışına çıkamaz.
+107. KULLANICI DENEYİMİ
+Her işlem kullanıcıya açık şekilde anlatılmalı.
+Örneğin:
+"Kaydedildi."
+"Uçuş planı oluşturuldu."
+"Checklist tamamlandı."
+"Fotoğraf portföye eklendi."
+108. GERI AL
+Kritik olmayan işlemlerde:
+Sil
+işleminden sonra:
+"Silindi"
+Snackbar:
+"GERİ AL"
+sunulabilir.
+109. DELETE CONFIRMATION
+Drone silme:
+"Bu drone'u silmek istediğinize emin misiniz?"
+Uçuş silme:
+"Bu uçuş kaydını silmek istediğinize emin misiniz?"
+gibi onay.
+110. PROFİL SİLME
+Ayarlar > Güvenlik:
+Hesabımı Sil
+Kullanıcıya açık uyarı:
+"Bu işlem geri alınamaz."
+Supabase Auth ve kullanıcı verilerinin güvenli silinmesi planlanacak.
+111. UYGULAMA LOGO
+Logo:
+DRONE LINK
+Minimal.
+Profesyonel.
+Drone + navigation / waypoint çağrışımı olabilir.
+DJI logosuna benzemeyecek.
+112. SPLASH SCREEN
+Koyu arka plan.
+Logo:
+DRONE LINK
+Altında:
+PROFESSIONAL FLIGHT SYSTEM
+Minimal animasyon.
+113. ONBOARDING
+İlk kullanımda 3-4 ekran:
+1.
+Uçuşlarını planla.
+2.
+Sahanı analiz et.
+3.
+Çekimlerini planla.
+4.
+Uçuşlarını kaydet.
+Son:
+BAŞLAYALIM
+114. UYGULAMA İÇİ YARDIM
+Her önemli modülün yanında:
+ⓘ
+ikonuna basınca kısa açıklama.
+Örneğin:
+AGL:
+"Drone ile bulunduğunuz arazi arasındaki yaklaşık dikey mesafedir."
+MSL:
+"Deniz seviyesine göre yükseklik."
+115. HUKUKİ / GÜVENLİK UYARISI
+Uygulama uçuş kararlarını destekler.
+Ancak resmi izin, mevzuat veya hava sahası otoritesinin yerine geçmez.
+Kullanıcıya gerekli yerlerde:
+"Uçuştan önce resmi ve güncel kaynakları kontrol edin."
+uyarısı gösterilecek.
+116. GELİŞTİRME SÜRECİ
+Projeyi tek seferde devasa kod yığını olarak oluşturma.
+Aşamalar:
+FAZ 1
+Proje altyapısı
+Auth
+Theme
+Navigation
+Supabase
+Database
+Profile
+Drone
+Battery
+FAZ 2
+Map
+Locations
+Weather
+Airspace
+Risk
+FAZ 3
+Flight Planning
+Waypoint
+Checklist
+Battery Planning
+FAZ 4
+Shot Planning
+AI
+Camera Assistant
+Golden Hour
+FAZ 5
+Flight Logs
+Media
+Portfolio
+Reports
+FAZ 6
+Offline
+Performance
+Testing
+Security
+117. HER FAZ SONUNDA
+Kod:
+compile edilmeli.
+lint edilmeli.
+test edilmeli.
+hatalar düzeltilmeli.
+Bir sonraki faza geçmeden önce mevcut faz çalışır durumda olmalı.
+118. KOD KALİTESİ
+Kod:
+• temiz,
+• okunabilir,
+• modüler,
+• yorumlanabilir,
+• test edilebilir,
+• genişletilebilir
+olmalı.
+Tek dosyada binlerce satır kod yazma.
+119. RESPONSIVE DESIGN
+Telefonların farklı:
+• ekran boyutları,
+• çözünürlükleri,
+• aspect ratio
+desteklenecek.
+Tablet desteği ileri aşamada düşünülebilir.
+120. LANDSCAPE MODE
+Uçuş/kokpit ekranında landscape desteği düşün.
+Normal uygulama ekranlarında portrait.
+Uçuş ekranında:
+portrait + landscape
+desteklenebilir.
+121. SON HEDEF
+Uygulama açıldığında kullanıcı şunu hissetmeli:
+"Bu profesyonel bir drone operasyon sistemi."
+Ve uygulama kullanıcıya şu soruların tamamında yardımcı olmalı:
+Nerede uçacağım?
+Hava nasıl?
+Rüzgar ne kadar?
+Rüzgar hangi yönden?
+Hava sahası uygun mu?
+NOTAM var mı?
+Çevrede ne var?
+Yapılar ne kadar yüksek?
+Arazi kaç metre?
+Enerji hattı var mı?
+Nereden kalkmalıyım?
+Acil durumda nereye inebilirim?
+Hangi irtifayı planladım?
+Rotam nasıl?
+Kaç batarya lazım?
+Hangi çekimleri yapmalıyım?
+Hangi açıdan çekmeliyim?
+Hangi gimbal açısını kullanmalıyım?
+Hangi çekim modunu kullanmalıyım?
+Golden hour ne zaman?
+Uçuş sırasında ne oldu?
+Çekimlerim nerede?
+Uçuş geçmişim nerede?
+Portföyüm nerede?
+122. ÇOK ÖNEMLİ SON TALİMAT
+Bu projede basit bir CRUD uygulaması oluşturma.
+Profesyonel bir drone operasyon yazılımı oluştur.
+Önceliğin:
+1. Güvenilir veri
+2. Güvenlik
+3. Kullanıcı deneyimi
+4. Harita
+5. Uçuş planlama
+6. Çekim planlama
+7. Veri güvenliği
+8. Performans
+9. Görsel kalite
+10. AI
+olmalı.
+AI'yı sadece "uygulamaya AI eklemiş olmak için" kullanma.
+AI yalnızca gerçek verilere dayalı karar destek ve çekim planlama amacıyla kullanılmalı.
+Gerçek olmayan verileri gerçekmiş gibi gösterme.
+123. GELİŞTİRMEYE BAŞLARKEN
+Önce:
+1. Proje klasör yapısını oluştur.
+2. Flutter projesini oluştur.
+3. Theme sistemini oluştur.
+4. Supabase bağlantısını kur.
+5. Authentication oluştur.
+6. Database migration SQL'ini oluştur.
+7. RLS politikalarını oluştur.
+8. Storage bucketlarını oluştur.
+9. Routing sistemini oluştur.
+10. Onboarding oluştur.
+11. Login oluştur.
+12. Register oluştur.
+13. Password strength sistemi oluştur.
+14. Profile oluştur.
+15.Drone yönetimi oluştur.
+16. Battery yönetimi oluştur.
+Sonra diğer modüllere sırayla geç.
+Her aşamadan sonra çalışan kod üret.
+Eksik placeholder bırakma.
+Bir özellik henüz gerçek API ile bağlanamıyorsa bunu açıkça:
+"Henüz bağlı değil"
+olarak göster.
+Sahte çalışan sistem oluşturma.
+124. SON TASARIM HEDEFİ
+DRONE LINK V2;
+DJI Fly / DJI RC 2 gibi profesyonel uçuş yazılımlarının:
+• sadeliğinden,
+• yüksek kontrastından,
+• bilgi hiyerarşisinden,
+• harita merkezli yapısından,
+• telemetri gösteriminden,
+• hızlı erişim mantığından
+ilham alacak.
+Fakat tamamen özgün bir marka ve arayüz olacak.
+Sonuç olarak ortaya:
+"Türkiye'de drone pilotlarının uçuş öncesi planlama, saha analizi, güvenlik, görev
+planlama, sinematik çekim planlama, uçuş kayıtları ve portföy yönetimi için
+kullanabileceği profesyonel bir mobil uygulama"
+çıkmalı.
