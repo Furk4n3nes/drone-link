@@ -209,7 +209,3 @@ flutter build ios --release
 5. Bir **Pull Request** açın
 
 ---
-
-## 📄 Lisans (License)
-
-Bu proje **MIT Lisansı** altında lisanslanmıştır.
